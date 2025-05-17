@@ -65,7 +65,7 @@ Description: Verifies the user's email address using the verification token from
 
   * `{token}`: The verification token received in the email.
 
-## Password Reset
+## Password Recovery
 
 ### Forgot Password
 
@@ -99,6 +99,50 @@ Description: Resets the user's password using the `reset_token` obtained from th
     "password": "new_password"
 }
 ```
+
+## Magic Link Authorization
+
+### Request Magic Link
+
+Endpoint: `/api/auth/magic-link`
+
+Method: `POST`
+
+Description: Initiates the magic-link login process. Accepts the user's email address in the request body and sends an email with a magic login link. Also sets a `magic_link_token` for the user in the database.
+
+**Request Body (JSON):**
+
+```json
+{
+    "email": "email@example.com"
+}
+```
+
+### Apply Magic Link
+
+Endpoint: `/api/auth/magic-link/{token}`
+
+Method: `POST`
+
+Description: If magic link is valid creates a user login and returns a JWT.
+
+**Response Body (JSON):**
+
+```json
+{
+    "token": "...",
+    "pid": "unique_user_identifier",
+    "name": "User's Name",
+    "is_verified": false
+}
+```
+
+**Response Field Descriptions:**
+
+  * **`token`**: JWT for authorization. To be included in the `Authorization: Bearer <TOKEN>` header for protected routes.
+  * **`pid`**: Unique identifier for the user.
+  * **`name`**: User's registered name.
+  * **`is_verified`**: Email verification status.
 
 ## Get Current User Information
 
