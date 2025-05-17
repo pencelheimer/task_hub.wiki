@@ -1,1 +1,3 @@
-Welcome to the task_hub wiki!
+Welcome to the TaskHub API wiki!
+
+- [Authentication](Authentication)
