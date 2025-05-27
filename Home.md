@@ -2,6 +2,7 @@
 
 ## Paths:
 - [Authentication](Authentication)
+- [Roles](Roles)
 
 ## Errors
 

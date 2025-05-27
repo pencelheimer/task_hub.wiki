@@ -41,6 +41,7 @@ Description: Authenticates an existing user with the provided email and password
 {
     "pid": "unique_user_identifier",
     "name": "User's Name",
+    "role": "User's Role"
 }
 ```
 
@@ -48,6 +49,7 @@ Description: Authenticates an existing user with the provided email and password
 
   * **`pid`**: Unique identifier for the user.
   * **`name`**: User's registered name.
+  * **`role`**: User's role.
 
 ## Account Verification
 
@@ -118,7 +120,8 @@ Description: Returns information about the currently authenticated user.
 {
     "pid": "unique_user_identifier",
     "name": "User's Name",
-    "email": "Users Email"
+    "email": "User's Email",
+    "role": "User's Role"
 }
 ```
 
@@ -127,6 +130,7 @@ Description: Returns information about the currently authenticated user.
   * **`pid`**: Unique identifier for the user.
   * **`name`**: User's registered name.
   * **`email`**: User's registered email.
+  * **`role`**: User's role.
 
 ## Delete current user
 
